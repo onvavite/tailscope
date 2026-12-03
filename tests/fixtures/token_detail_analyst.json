@@ -1,0 +1,26 @@
+{
+  "data": {
+    "id": "solana_F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4",
+    "type": "token",
+    "attributes": {
+      "address": "F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4",
+      "name": "Sample Token",
+      "symbol": "SMPL",
+      "decimals": 9,
+      "image_url": null,
+      "coingecko_rank": null,
+      "market_cap_usd": "233481.461569464",
+      "fdv_usd": "1400000.0",
+      "total_supply": "1000000000.0",
+      "circulating_supply": "16100000.0",
+      "liquidity_usd": "1284000.5",
+      "volume_usd": { "h24": "3100000.0" },
+      "price_usd": "0.0145",
+      "price_change_percentage": { "h24": "-4.2" },
+      "top_holders_percentage": 34.7,
+      "top_10_holders_percentage": 71.3,
+      "mint_authority": "5XdTCZpfqaRkUPHzLJUwrpPTWEoXBJUXQZoPMRDEHqiM",
+      "freeze_authority": null
+    }
+  }
+}
