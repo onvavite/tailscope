@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TailScope — Solana Long-Tail Screener</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>TailScope</h1>
+    <p class="tagline">Solana long-tail screener with an explainable risk score and a decision log.</p>
+    <p class="attrib">Data by CoinGecko — CoinGecko API (onchain, Solana). Scores are research signals, not investment advice.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="check">
+    <h2>Pre-swap check</h2>
+    <p>Paste a Solana token mint address to get an instant verdict.</p>
+    <form id="check-form">
+      <input id="token-address" type="text" placeholder="Solana mint address, e.g. So11111111111111111111111111111111111111112" autocomplete="off" spellcheck="false">
+      <button type="submit">Check token</button>
+    </form>
+    <div id="check-result" class="result" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>Trending &amp; new Solana pools</h2>
+    <p>Live scan of CoinGecko trending and new pools on Solana, scored riskiest first.</p>
+    <div class="actions">
+      <button id="scan-btn">Scan now</button>
+      <button id="export-btn" type="button">Export decision log (CSV)</button>
+      <span id="scan-status" class="status"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="results">
+        <thead>
+          <tr><th>Token</th><th>Price</th><th>Liquidity</th><th>Vol 24h</th><th>Pool age</th><th>Score</th><th>Decision</th><th></th></tr>
+        </thead>
+        <tbody id="results-body">
+          <tr><td colspan="8" class="muted">No scan yet — press “Scan now”.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Decision log</h2>
+    <p>Every scored token, with the exact rules that fired and what could not be verified.</p>
+    <div id="log" class="log"><p class="muted">Empty — run a scan or a pre-swap check.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>How the score works</h2>
+    <ul class="rules">
+      <li><strong>Liquidity</strong> below $10k: +25; below $50k: +12; below $200k: +5.</li>
+      <li><strong>Dead market</strong> (24h volume / liquidity below 0.05): +15.</li>
+      <li><strong>Price crash</strong> over 30% in 24h: +10.</li>
+      <li><strong>Pool younger</strong> than 24h: +15; than 7 days: +7.</li>
+      <li><strong>Top holder</strong> above 30% of supply: +20; top 10 above 60%: +10.</li>
+      <li><strong>Mint authority</strong> still active: +15; <strong>freeze authority</strong> active: +10.</li>
+      <li><strong>FDV / market cap</strong> above 5: +5.</li>
+      <li>Any check the free public API cannot verify (holders, authorities): +5 each, labelled “not verified”.</li>
+    </ul>
+    <p>Decision: score 0–29 PASS, 30–59 WATCH, 60–100 AVOID. Scores are capped at 100.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>TailScope — built for the Long Tail hackathon (CoinGecko API × Superteam), Dec 2026. Read-only: it never signs or sends a transaction. Data by CoinGecko.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

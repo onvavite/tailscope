@@ -11,8 +11,9 @@ venv/
 # Local decision journal (generated at runtime)
 data/
 
-# Rendered screenshots (produced manually, never by the app)
+# Screenshots: only the README capture is committed; other local captures stay out.
 web/screenshots/*.png
+!web/screenshots/scan-results.png
 
 # OS / editor
 .DS_Store
