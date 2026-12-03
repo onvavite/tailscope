@@ -1,0 +1,20 @@
+# Byte-compiled / cached
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local environment
+.env
+.venv/
+venv/
+
+# Local decision journal (generated at runtime)
+data/
+
+# Rendered screenshots (produced manually, never by the app)
+web/screenshots/*.png
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
